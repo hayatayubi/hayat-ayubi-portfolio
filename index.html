@@ -203,13 +203,13 @@
       btns: [['Download for Mac', 'https://github.com/hayatayubi/flashcraft/releases/latest/download/Flashcraft.dmg', 1], ['GitHub', 'https://github.com/hayatayubi/flashcraft']],
       cover: { mini: 'flash' },
       media: [{ k: 'land', s: ['flashcraft-decks.jpg', 'flashcraft-deck.jpg', 'flashcraft-question.jpg', 'flashcraft-answer.jpg', 'flashcraft-themes.jpg'] }] },
-    { id: 'focuslist', name: 'Focus List', tag: 'Simple to-do list', icon: 'icon-focuslist.png', c1: '#c9d9ff', c2: '#9a7bff', w3: true,
-      chips: ['iPhone', 'Mac', 'SwiftUI', 'To-do list'],
-      desc: 'A simple, modern to-do list with priorities, work and home categories, due dates, reminders and subtasks with progress tracking.',
-      btns: [['Source on GitHub', 'https://github.com/hayatayubi/focuslist', 1], ['App Store: coming soon', null]],
+    { id: 'focuslist', name: 'FocusList', tag: 'To-do list and diary', icon: 'icon-focuslist.png', c1: '#fff1a8', c2: '#ffd93b', w3: true,
+      chips: ['iPhone', 'iPad', 'Mac', 'SwiftUI', 'To-do list'],
+      desc: 'A to-do list that works like a paper diary. Your most important task is marked in highlighter, with the days ahead laid out below it. Has your own lists, reminders, subtasks and widgets, and syncs through iCloud.',
+      btns: [['Download on the App Store', 'https://apps.apple.com/gb/app/focuslist/id6833156106', 1], ['GitHub', 'https://github.com/hayatayubi/focuslist']],
       cover: { mini: 'phones' },
-      media: [{ g: 'iPhone', k: 'phone', s: ['focuslist-list.jpg', 'focuslist-new-task.jpg'] },
-              { g: 'Mac', k: 'land', s: ['focuslist-mac-list.jpg', 'focuslist-mac-details.jpg', 'focuslist-mac-new-task.jpg'] }] },
+      media: [{ g: 'iPhone', k: 'phone', s: ['focuslist-diary-light.jpg', 'focuslist-diary-dark.jpg', 'focuslist-edit.jpg'] },
+              { g: 'Mac', k: 'land', s: ['focuslist-mac-light.jpg', 'focuslist-mac-dark.jpg', 'focuslist-mac-edit.jpg'] }] },
     { id: 'calendarwidget', name: 'CalendarWidget', tag: 'Minimal calendar widget', icon: 'icon-calendar.png', c1: '#dfe6f5', c2: '#9db3e6', w3: true,
       chips: ['iPhone', 'WidgetKit'],
       desc: 'A minimalist home-screen widget for your upcoming calendar events: plain type, generous whitespace, light or dark, tap to open Calendar.',
@@ -260,7 +260,7 @@
       if (reduce) return;
       (async function () { while (true) { await sl(2300); while (!vis.v) await sl(400); fc.classList.add('flip'); await sl(2700); fc.classList.remove('flip'); await sl(500); n = (n + 1) % qa.length; setQA(); } })();
     } else if (kind === 'phones') {
-      box.className = 'mini phones'; box.innerHTML = '<div class="pf l"><img src="' + I('focuslist-list.jpg') + '" alt="" loading="lazy"></div><div class="pf r"><img src="' + I('focuslist-new-task.jpg') + '" alt="" loading="lazy"></div>';
+      box.className = 'mini phones'; box.innerHTML = '<div class="pf l"><img src="' + I('focuslist-diary-light.jpg') + '" alt="" loading="lazy"></div><div class="pf r"><img src="' + I('focuslist-edit.jpg') + '" alt="" loading="lazy"></div>';
     } else if (kind === 'widget') {
       box.innerHTML = '<img class="wbg" src="' + I('calendarwidget-home.jpg') + '" alt="" loading="lazy"><img class="wfront" src="' + I('calendarwidget-widget.png') + '" alt="" loading="lazy">';
     }
