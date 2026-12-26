@@ -27,7 +27,7 @@
 
   .grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; padding-bottom: 72px; }
   .tile { grid-column: span 2; position: relative; text-align: left; font: inherit; color: inherit; cursor: pointer; border: 1px solid var(--line); background: var(--card); border-radius: 26px; overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow); transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s; min-height: 360px; opacity: 0; transform: translateY(18px); animation: rise .7s cubic-bezier(.2,.8,.2,1) forwards; }
-  .tile:nth-child(1) { animation-delay: .05s } .tile:nth-child(2) { animation-delay: .12s } .tile:nth-child(3) { animation-delay: .19s } .tile:nth-child(4) { animation-delay: .26s } .tile:nth-child(5) { animation-delay: .33s } .tile:nth-child(6) { animation-delay: .4s } .tile:nth-child(7) { animation-delay: .47s }
+  .tile:nth-child(1) { animation-delay: .05s } .tile:nth-child(2) { animation-delay: .12s } .tile:nth-child(3) { animation-delay: .19s } .tile:nth-child(4) { animation-delay: .26s } .tile:nth-child(5) { animation-delay: .33s } .tile:nth-child(6) { animation-delay: .4s } .tile:nth-child(7) { animation-delay: .47s } .tile:nth-child(8) { animation-delay: .54s }
   @keyframes rise { to { opacity: 1; transform: none; } }
   .tile.w3 { grid-column: span 3; }
   .tile:hover { transform: translateY(-6px); box-shadow: 0 30px 60px rgba(20,20,30,.16); }
@@ -144,6 +144,34 @@
   .pw.a .tb { background: #ffd9d4; } .pw.b .tb { background: #d4e6ff; } .pw.c .tb { background: #d8f5e4; }
   .pane-chip { position: absolute; right: 12px; bottom: 12px; font-size: 12px; padding: 3px 10px; border-radius: 99px; background: var(--card); border: 1px solid var(--line); color: var(--muted); }
 
+  /* Foyer: everything is sized from the TV's own width, so the tile and the showcase match. */
+  .foyer-demo { container-type: inline-size; color: #fff; }
+  .fy-tv { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 2.2cqw; background: #16303A; box-shadow: 0 0 0 1cqw #0c0d0f, 0 0 0 1.15cqw #34363c, 0 4cqw 8cqw rgba(0,0,0,.35); margin: 1.2cqw; }
+  .fy-film { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .fy-far { animation: fy-far 16s ease-in-out infinite alternate; } .fy-boat { animation: fy-boat 14s ease-in-out infinite alternate; }
+  @keyframes fy-far { from { transform: translateX(-14px); } to { transform: translateX(14px); } }
+  @keyframes fy-boat { from { transform: translateX(-60px); } to { transform: translateX(110px); } }
+  .fy-pop { position: absolute; right: 4%; top: 6.5%; width: 34%; height: 60.44%; border-radius: 3cqw; overflow: hidden; background: #1c1c1e; box-shadow: 0 2cqw 5cqw rgba(0,0,0,.42); opacity: 0; transform: translateX(6cqw); transition: opacity .3s, transform .4s cubic-bezier(.2,.8,.2,1); }
+  .fy-pop.on { opacity: 1; transform: none; }
+  .fy-pop.full { right: 0; top: 0; width: 100%; height: 100%; border-radius: 0; background: #000; transform: none; transition: opacity .35s, right .45s cubic-bezier(.3,.7,.2,1), top .45s cubic-bezier(.3,.7,.2,1), width .45s cubic-bezier(.3,.7,.2,1), height .45s cubic-bezier(.3,.7,.2,1), border-radius .45s; }
+  .fy-pic { position: absolute; right: 0; top: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .35s; } .live .fy-pic { opacity: 1; }
+  .full .fy-pic { right: 4.4%; width: 56.25%; } .fy-pic svg { width: 100%; height: 100%; display: block; }
+  .fy-shade { position: absolute; inset: 0; opacity: 0; background: linear-gradient(rgba(0,0,0,.5), transparent 28%, transparent 48%, rgba(0,0,0,.82) 88%); } .live .fy-shade { opacity: 1; } .full .fy-shade { opacity: 0; }
+  .fy-spin { position: absolute; left: 50%; top: 32%; width: 5cqw; height: 5cqw; margin-left: -2.5cqw; border-radius: 50%; border: .45cqw solid rgba(255,255,255,.18); border-top-color: #fff; animation: fy-spin 1s linear infinite; } .live .fy-spin { display: none; }
+  @keyframes fy-spin { to { transform: rotate(360deg); } }
+  .fy-live, .fy-now { position: absolute; top: 2.2cqw; font-size: 1.9cqw; line-height: 1; font-weight: 600; } .fy-now { right: 2.4cqw; font-weight: 500; } .full .fy-now { display: none; }
+  .fy-live { left: 2.4cqw; display: none; align-items: center; gap: .8cqw; } .live .fy-live { display: flex; } .fy-live i { width: .9cqw; height: .9cqw; border-radius: 50%; background: #ff453a; } .full .fy-live { left: 5.6cqw; top: 5cqw; }
+  .fy-words { position: absolute; left: 2.4cqw; bottom: 2.3cqw; display: flex; flex-direction: column; gap: .5cqw; white-space: nowrap; } .full .fy-words { left: 5.6cqw; bottom: 4.7cqw; gap: 1cqw; }
+  .fy-words b { font-size: 3cqw; line-height: 1.1; font-weight: 600; letter-spacing: -.022em; } .fy-words span { font-size: 2cqw; line-height: 1.25; color: rgba(255,255,255,.86); } .full .fy-words b { font-size: 4.8cqw; } .full .fy-words span { font-size: 2.2cqw; }
+  .fy-key { position: absolute; left: 50%; bottom: 7%; transform: translate(-50%, 1cqw) scale(.94); opacity: 0; padding: 1.3cqw 2.8cqw; border-radius: 99px; background: rgba(255,255,255,.94); color: #000; font-size: 2.6cqw; line-height: 1; font-weight: 600; box-shadow: 0 1cqw 3cqw rgba(0,0,0,.35); transition: opacity .2s, transform .25s; } .fy-key.on { opacity: 1; transform: translate(-50%, 0); }
+  .fy-who { animation: fy-who 3.4s ease-in-out infinite; } .fy-head { transform-origin: 211px 165px; animation: fy-head 5s ease-in-out infinite; } .fy-eyes { transform-origin: 211px 134px; animation: fy-eyes 3.7s infinite; }
+  @keyframes fy-who { 50% { transform: translateY(2.5px); } }
+  @keyframes fy-head { 0%, 55%, 100% { transform: none; } 65%, 80% { transform: rotate(-5deg); } }
+  @keyframes fy-eyes { 0%, 94%, 100% { transform: none; } 97% { transform: scaleY(.1); } }
+  .cover .foyer-demo { position: absolute; left: 50%; top: 50%; width: 78%; transform: translate(-50%, -50%); transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+  .tile:hover .cover .foyer-demo { transform: translate(-50%, -52%) scale(1.02); }
+  @media (prefers-reduced-motion: reduce) { .foyer-demo * { animation: none !important; transition: none !important; } }
+
   @media (max-width: 860px) {
     .grid { grid-template-columns: 1fr; } .tile, .tile.w3 { grid-column: auto; min-height: 320px; }
     .sc-in { grid-template-columns: 1fr; gap: 20px; } .sc-side { position: static; }
@@ -187,17 +215,22 @@
       media: [{ g: 'Mac', k: 'land', s: ['lumen-mac-1.jpg', 'lumen-mac-guide.jpg', 'lumen-mac-movies.jpg', 'lumen-mac-series.jpg', 'lumen-mac-mylist.jpg'] },
               { g: 'iPad', k: 'land', s: ['lumen-ipad-1.jpg', 'lumen-ipad-2.jpg', 'lumen-ipad-3.jpg', 'lumen-ipad-4.jpg'] },
               { g: 'iPhone', k: 'phone', s: ['lumen-iphone-1.jpg', 'lumen-iphone-2.jpg', 'lumen-iphone-3.jpg', 'lumen-iphone-4.jpg'] }] },
-    { id: 'tidyshot', name: 'TidyShot', tag: 'Screenshots that name themselves', icon: 'icon-tidyshot.png', c1: '#8aa0ff', c2: '#5a3fd8',
+    { id: 'foyer', name: 'Foyer', tag: 'Your doorbell, on your TV', icon: 'icon-foyer.png', c1: '#ffc46b', c2: '#e07a1f', w3: true,
+      chips: ['Google TV', 'Android TV', 'Ring doorbells'],
+      desc: 'Shows your Ring doorbell on your Google TV. When someone rings, the camera pops up in the corner of whatever you’re watching; press OK for full screen, or Back to carry on. It runs entirely on the TV, with no hub or server. An independent app, not made or approved by Ring.',
+      btns: [['Download for Google TV', 'https://github.com/hayatayubi/foyer/releases/latest/download/foyer.apk', 1], ['GitHub', 'https://github.com/hayatayubi/foyer']],
+      cover: { mini: 'foyer' }, media: [{ demo: 'foyer' }] },
+    { id: 'tidyshot', name: 'TidyShot', tag: 'Screenshots that name themselves', icon: 'icon-tidyshot.png', c1: '#8aa0ff', c2: '#5a3fd8', w3: true,
       chips: ['Mac 0.1.1', 'Menu bar'],
       desc: 'Automatically gives screenshots and downloads meaningful names. It reads what’s in the image with Apple’s on-device intelligence, so nothing leaves your Mac and there’s nothing to configure.',
       btns: [['Download for Mac', 'https://github.com/hayatayubi/tidyshot/releases/latest/download/TidyShot.dmg', 1], ['GitHub', 'https://github.com/hayatayubi/tidyshot']],
       cover: { mini: 'tidy' }, media: [{ demo: 'tidy' }] },
-    { id: 'pane', name: 'Pane', tag: 'Window snapping', icon: 'icon-pane.png', c1: '#9ad0ff', c2: '#6b8cff',
+    { id: 'pane', name: 'Pane', tag: 'Window snapping', icon: 'icon-pane.png', c1: '#9ad0ff', c2: '#6b8cff', w3: true,
       chips: ['Mac 0.1.5', 'Menu bar', 'Window management'],
       desc: 'Snap, move and resize windows with drags and hotkeys. A lightweight window manager that stays out of the way, with a per-app exclusion list.',
       btns: [['Download for Mac', 'https://github.com/hayatayubi/pane/releases/latest/download/Pane.dmg', 1], ['GitHub', 'https://github.com/hayatayubi/pane']],
       cover: { mini: 'pane' }, media: [{ demo: 'pane' }] },
-    { id: 'flashcraft', name: 'Flashcraft', tag: 'Calm flashcards', icon: 'icon-flashcraft.png', c1: '#ffc6e0', c2: '#e0589a',
+    { id: 'flashcraft', name: 'Flashcraft', tag: 'Calm flashcards', icon: 'icon-flashcraft.png', c1: '#ffc6e0', c2: '#e0589a', w3: true,
       chips: ['Mac 1.3.0', 'Flashcards'],
       desc: 'Build a deck, add cards, then study. A calm flashcard app with spaced review and nothing else in the way.',
       btns: [['Download for Mac', 'https://github.com/hayatayubi/flashcraft/releases/latest/download/Flashcraft.dmg', 1], ['GitHub', 'https://github.com/hayatayubi/flashcraft']],
@@ -252,6 +285,8 @@
       } })();
     } else if (kind === 'pane') {
       cover.removeChild(box); cover.appendChild(paneDemo().el);
+    } else if (kind === 'foyer') {
+      cover.removeChild(box); cover.appendChild(foyerDemo().el);
     } else if (kind === 'flash') {
       var qa = [['What are the three elements of a valid contract?', 'Offer, acceptance and consideration.'], ['Which organelle produces most of the cell’s ATP?', 'The mitochondrion.'], ['How do you say “the bill, please”?', 'La cuenta, por favor.']];
       box.innerHTML = '<div class="fc-stage"><div class="fc-back two"></div><div class="fc-back"></div><div class="fc"><div class="face"><small>Question</small><b></b></div><div class="face ans"><small>Answer</small><b></b></div></div></div>';
@@ -309,6 +344,34 @@
     return { el: el, stop: function () { alive = false; } };
   }
 
+  function foyerDemo() {
+    var el = document.createElement('div'); el.className = 'foyer-demo'; el.setAttribute('role', 'img');
+    el.setAttribute('aria-label', 'Drawn demo: a film is playing on a TV, someone rings, and the front door camera pops up in the corner, then fills the screen.');
+    var film = '<svg class="fy-film" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#8FB3B4" d="M0 0h1280v720H0z"/><path fill="#B9CBC0" d="M0 180h1280v200H0z"/><circle cx="380" cy="250" r="54" fill="#F3E6C4"/>' +
+      '<g class="fy-far"><path fill="#6F9699" d="M-60 330 130 230 230 300 390 170 520 290 650 210 800 320 960 200 1110 300 1340 210V720H-60Z"/><path fill="#E4ECE4" d="m390 170-45 37 33 7 20-14 27 18 11-6ZM960 200l-45 34 35 6 25-14 30 16 7-6Z"/></g><path fill="#456F74" d="M0 420 160 340 330 410 520 330 700 420 900 350 1080 420 1280 350V720H0Z"/><path fill="#7FA5A6" d="M0 470h1280v250H0z"/>' +
+      '<path d="M330 490h110M300 515h170M320 545h130M345 580h80" stroke="#F3E6C4" stroke-width="5" stroke-linecap="round"/><path fill="#274A50" d="M0 440Q180 455 260 480 120 500 0 500ZM1280 430q-240 20-350 50 170 20 350 25Z"/><g class="fy-boat"><path fill="#102329" d="M620 560q50 26 110 0l-14 20h-82ZM664 556v-62l40 54Z"/></g>' +
+      '<path fill="#16303A" d="M0 720V600q220-40 430 40 130 50 270 80Z"/><path fill="#102329" d="m60 610 26-120 26 120ZM130 600l32-160 32 160ZM214 612l24-104 24 104ZM290 625l18-76 18 76Z"/></svg>';
+    var door = '<svg viewBox="60 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#2A3A52" d="M0 0h420v300H0z"/><path fill="#4A5670" d="M0 70h420v70H0z"/><path d="M0 130V72L52 36l52 36v58ZM104 130V78l56-36 56 36v52ZM300 130V70l56-36 64 40v56Z" fill="#1D2737"/><path d="M64 84h18v20H64zM126 90h18v18h-18zM328 84h20v20h-20z" fill="#FFC46B"/><path d="M176 90h18v18h-18z" fill="#3A4860"/><path fill="#39424F" d="M0 128h420v34H0z"/><path d="M88 146h40M298 146h40" stroke="#7D8794" stroke-width="3"/><path d="M0 162h420v138H0z" fill="#2C4034"/><path d="M150 162h120l90 138H60z" fill="#857B6E"/><path d="M136 184h148M118 212h184M98 244h224M76 276h268" stroke="#6B6257" stroke-width="2"/><path d="M0 150q30-22 58 0 32-14 48 14 14 40-28 136H0ZM420 146q-34-20-58 4-34-10-44 18-6 44 34 132h68Z" fill="#1B2C23"/>' +
+      '<g class="fy-who"><path d="M150 310q-4-108 26-128 34-18 70 0 32 20 28 128Z" fill="#C9572F"/><path d="M156 236h112v12H156z" fill="#F0E3C8"/><path d="M194 150h34v32q-17 14-34 0z" fill="#8A5A3C"/><g class="fy-head"><ellipse cx="211" cy="130" rx="28" ry="34" fill="#A06B49"/><path d="M181 124q0-36 30-36 30 0 30 36-30-12-60 0z" fill="#22303F"/><path d="M179 122q32-14 64 0l5 9q-37-13-74 0z" fill="#17212D"/><path class="fy-eyes" d="M200 134h1M222 134h1" stroke="#2B1A10" stroke-width="5" stroke-linecap="round"/><path d="M203 149q8 6 16 0" stroke="#2B1A10" stroke-width="2.5" fill="none" stroke-linecap="round"/></g><path d="M160 212h104v70H160z" fill="#C79A63"/><path d="M204 212h16v70h-16z" fill="#E2C08F"/><path d="M172 254h22v16h-22z" fill="#F5F1E8"/><path d="M150 252q-2-14 14-14 10 2 6 16-10 12-20-2zM274 252q2-14-14-14-10 2-6 16 10 12 20-2z" fill="#A06B49"/></g></svg>';
+    el.innerHTML = '<div class="fy-tv">' + film + '<div class="fy-pop"><div class="fy-pic">' + door + '</div><div class="fy-shade"></div><div class="fy-spin"></div><span class="fy-live"><i></i>Live</span><span class="fy-now">now</span><div class="fy-words"><b>Front Door</b><span></span></div></div><div class="fy-key"></div></div>';
+    var pop = el.querySelector('.fy-pop'), line = el.querySelector('.fy-words span'), key = el.querySelector('.fy-key'), alive = true;
+    function set(state, words) { pop.className = 'fy-pop ' + state; if (words) line.textContent = words; }
+    function press(name) { key.textContent = name; key.classList.add('on'); return sleep(750).then(function () { key.classList.remove('on'); }); }
+    if (reduce) { set('on live', 'Press OK for full screen'); return { el: el, stop: function () {} }; }
+    var seen = visibleFlag(el);
+    (async function () {
+      while (alive) {
+        set('', 'Connecting to camera'); await sleep(1900); while (alive && !seen.v) await sleep(400); if (!alive) return;
+        set('on'); await sleep(1500); if (!alive) return;
+        set('on live', 'Press OK for full screen'); await sleep(2700); if (!alive) return;
+        await press('OK'); if (!alive) return;
+        set('on live full', 'Rang just now'); await sleep(3600); if (!alive) return;
+        await press('Back'); set('live full away'); await sleep(450);
+      }
+    })();
+    return { el: el, stop: function () { alive = false; } };
+  }
+
   /* ---- Showcase ---- */
   function openApp(i, noHash) {
     var a = APPS[i]; current = i; stopDemos();
@@ -327,7 +390,7 @@
       var stage = document.createElement('div'); stage.className = 'stage';
       var track = document.createElement('div'); track.className = 'track'; stage.appendChild(track);
       if (m.demo) {
-        var d = m.demo === 'tidy' ? tidyDemo() : paneDemo(); cleanup.push(d.stop);
+        var d = m.demo === 'tidy' ? tidyDemo() : m.demo === 'foyer' ? foyerDemo() : paneDemo(); cleanup.push(d.stop);
         var sl = document.createElement('div'); sl.className = 'slide demo'; sl.appendChild(d.el); track.appendChild(sl);
       } else {
         m.s.forEach(function (f) { var sl = document.createElement('div'); sl.className = 'slide ' + m.k; var im = new Image(); im.src = I(f); im.alt = a.name + ' screenshot'; im.decoding = 'async'; sl.appendChild(im); track.appendChild(sl); });
